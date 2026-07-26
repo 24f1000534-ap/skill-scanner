@@ -4,6 +4,10 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
+@app.get("/")
+def health_check():
+    return {"status": "ok"}
+
 class SkillRequest(BaseModel):
     skill: str
 
